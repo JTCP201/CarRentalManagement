@@ -85,6 +85,26 @@ namespace CarRentalManagement.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Colour");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedBy = "System",
+                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2216),
+                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2230),
+                            Name = "Black",
+                            UpdatedBy = "System"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedBy = "System",
+                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2232),
+                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2233),
+                            Name = "Blue",
+                            UpdatedBy = "System"
+                        });
                 });
 
             modelBuilder.Entity("CarRentalManagement.Domain.Customer", b =>
@@ -141,6 +161,9 @@ namespace CarRentalManagement.Migrations
                     b.Property<DateTime>("DateUpdated")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("ModelId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
@@ -150,6 +173,28 @@ namespace CarRentalManagement.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Make");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedBy = "System",
+                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2359),
+                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2360),
+                            ModelId = 1,
+                            Name = "BMW",
+                            UpdatedBy = "System"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedBy = "System",
+                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2361),
+                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2362),
+                            ModelId = 2,
+                            Name = "Toyota",
+                            UpdatedBy = "System"
+                        });
                 });
 
             modelBuilder.Entity("CarRentalManagement.Domain.Model", b =>
@@ -178,6 +223,44 @@ namespace CarRentalManagement.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Model");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedBy = "System",
+                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2408),
+                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2409),
+                            Name = "i4",
+                            UpdatedBy = "System"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedBy = "System",
+                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2410),
+                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2410),
+                            Name = "X5",
+                            UpdatedBy = "System"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedBy = "System",
+                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2412),
+                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2412),
+                            Name = "Prius",
+                            UpdatedBy = "System"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedBy = "System",
+                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2413),
+                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2413),
+                            Name = "C-HR",
+                            UpdatedBy = "System"
+                        });
                 });
 
             modelBuilder.Entity("CarRentalManagement.Domain.Vehicle", b =>
