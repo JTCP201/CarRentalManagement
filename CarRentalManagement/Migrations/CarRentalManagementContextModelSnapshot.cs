@@ -22,6 +22,71 @@ namespace CarRentalManagement.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("CarRentalManagement.Data.CarRentalManagementUser", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.ToTable("AspNetUsers", (string)null);
+                });
+
             modelBuilder.Entity("CarRentalManagement.Domain.Booking", b =>
                 {
                     b.Property<int>("Id")
@@ -91,8 +156,8 @@ namespace CarRentalManagement.Migrations
                         {
                             Id = 1,
                             CreatedBy = "System",
-                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2216),
-                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2230),
+                            DateCreated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7237),
+                            DateUpdated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7252),
                             Name = "Black",
                             UpdatedBy = "System"
                         },
@@ -100,8 +165,8 @@ namespace CarRentalManagement.Migrations
                         {
                             Id = 2,
                             CreatedBy = "System",
-                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2232),
-                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2233),
+                            DateCreated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7254),
+                            DateUpdated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7254),
                             Name = "Blue",
                             UpdatedBy = "System"
                         });
@@ -179,8 +244,8 @@ namespace CarRentalManagement.Migrations
                         {
                             Id = 1,
                             CreatedBy = "System",
-                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2359),
-                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2360),
+                            DateCreated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7383),
+                            DateUpdated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7384),
                             ModelId = 1,
                             Name = "BMW",
                             UpdatedBy = "System"
@@ -189,8 +254,8 @@ namespace CarRentalManagement.Migrations
                         {
                             Id = 2,
                             CreatedBy = "System",
-                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2361),
-                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2362),
+                            DateCreated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7385),
+                            DateUpdated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7385),
                             ModelId = 2,
                             Name = "Toyota",
                             UpdatedBy = "System"
@@ -229,8 +294,8 @@ namespace CarRentalManagement.Migrations
                         {
                             Id = 1,
                             CreatedBy = "System",
-                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2408),
-                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2409),
+                            DateCreated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7442),
+                            DateUpdated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7443),
                             Name = "i4",
                             UpdatedBy = "System"
                         },
@@ -238,8 +303,8 @@ namespace CarRentalManagement.Migrations
                         {
                             Id = 2,
                             CreatedBy = "System",
-                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2410),
-                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2410),
+                            DateCreated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7444),
+                            DateUpdated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7445),
                             Name = "X5",
                             UpdatedBy = "System"
                         },
@@ -247,8 +312,8 @@ namespace CarRentalManagement.Migrations
                         {
                             Id = 3,
                             CreatedBy = "System",
-                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2412),
-                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2412),
+                            DateCreated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7446),
+                            DateUpdated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7446),
                             Name = "Prius",
                             UpdatedBy = "System"
                         },
@@ -256,8 +321,8 @@ namespace CarRentalManagement.Migrations
                         {
                             Id = 4,
                             CreatedBy = "System",
-                            DateCreated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2413),
-                            DateUpdated = new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2413),
+                            DateCreated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7447),
+                            DateUpdated = new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7448),
                             Name = "C-HR",
                             UpdatedBy = "System"
                         });
@@ -301,6 +366,190 @@ namespace CarRentalManagement.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Vehicle");
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex")
+                        .HasFilter("[NormalizedName] IS NOT NULL");
+
+                    b.ToTable("AspNetRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RoleId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetRoleClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderKey")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("LoginProvider", "ProviderKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserLogins", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("RoleId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetUserRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UserId", "LoginProvider", "Name");
+
+                    b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+                {
+                    b.HasOne("CarRentalManagement.Data.CarRentalManagementUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+                {
+                    b.HasOne("CarRentalManagement.Data.CarRentalManagementUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CarRentalManagement.Data.CarRentalManagementUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+                {
+                    b.HasOne("CarRentalManagement.Data.CarRentalManagementUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }
