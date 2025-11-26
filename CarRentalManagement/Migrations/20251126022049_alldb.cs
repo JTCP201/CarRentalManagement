@@ -3,10 +3,12 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
+#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+
 namespace CarRentalManagement.Migrations
 {
     /// <inheritdoc />
-    public partial class addIdentity : Migration
+    public partial class alldb : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -30,6 +32,8 @@ namespace CarRentalManagement.Migrations
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    FirstName = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    LastName = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     UserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                     NormalizedUserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                     Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
@@ -48,6 +52,119 @@ namespace CarRentalManagement.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_AspNetUsers", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Booking",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    DateOut = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    DateIn = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    VehicleId = table.Column<int>(type: "int", nullable: false),
+                    CustomerId = table.Column<int>(type: "int", nullable: false),
+                    DateCreated = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    DateUpdated = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UpdatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Booking", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Colour",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    DateCreated = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    DateUpdated = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UpdatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Colour", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Customer",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    DrivingLicense = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Address = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ContactNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    EmailAddress = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    DateCreated = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    DateUpdated = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UpdatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Customer", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Make",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ModelId = table.Column<int>(type: "int", nullable: false),
+                    DateCreated = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    DateUpdated = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UpdatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Make", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Model",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    DateCreated = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    DateUpdated = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UpdatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Model", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Vehicle",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Year = table.Column<int>(type: "int", nullable: false),
+                    LicensePlateNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    MakeId = table.Column<int>(type: "int", nullable: false),
+                    ModelId = table.Column<int>(type: "int", nullable: false),
+                    ColourId = table.Column<int>(type: "int", nullable: false),
+                    DateCreated = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    DateUpdated = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UpdatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Vehicle", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -156,61 +273,34 @@ namespace CarRentalManagement.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
-            migrationBuilder.UpdateData(
+            migrationBuilder.InsertData(
                 table: "Colour",
-                keyColumn: "Id",
-                keyValue: 1,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7237), new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7252) });
+                columns: new[] { "Id", "CreatedBy", "DateCreated", "DateUpdated", "Name", "UpdatedBy" },
+                values: new object[,]
+                {
+                    { 1, "System", new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9273), new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9287), "Black", "System" },
+                    { 2, "System", new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9289), new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9289), "Blue", "System" }
+                });
 
-            migrationBuilder.UpdateData(
-                table: "Colour",
-                keyColumn: "Id",
-                keyValue: 2,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7254), new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7254) });
-
-            migrationBuilder.UpdateData(
+            migrationBuilder.InsertData(
                 table: "Make",
-                keyColumn: "Id",
-                keyValue: 1,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7383), new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7384) });
+                columns: new[] { "Id", "CreatedBy", "DateCreated", "DateUpdated", "ModelId", "Name", "UpdatedBy" },
+                values: new object[,]
+                {
+                    { 1, "System", new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9416), new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9416), 1, "BMW", "System" },
+                    { 2, "System", new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9418), new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9418), 2, "Toyota", "System" }
+                });
 
-            migrationBuilder.UpdateData(
-                table: "Make",
-                keyColumn: "Id",
-                keyValue: 2,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7385), new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7385) });
-
-            migrationBuilder.UpdateData(
+            migrationBuilder.InsertData(
                 table: "Model",
-                keyColumn: "Id",
-                keyValue: 1,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7442), new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7443) });
-
-            migrationBuilder.UpdateData(
-                table: "Model",
-                keyColumn: "Id",
-                keyValue: 2,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7444), new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7445) });
-
-            migrationBuilder.UpdateData(
-                table: "Model",
-                keyColumn: "Id",
-                keyValue: 3,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7446), new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7446) });
-
-            migrationBuilder.UpdateData(
-                table: "Model",
-                keyColumn: "Id",
-                keyValue: 4,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7447), new DateTime(2025, 11, 26, 9, 39, 10, 141, DateTimeKind.Local).AddTicks(7448) });
+                columns: new[] { "Id", "CreatedBy", "DateCreated", "DateUpdated", "Name", "UpdatedBy" },
+                values: new object[,]
+                {
+                    { 1, "System", new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9474), new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9475), "i4", "System" },
+                    { 2, "System", new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9476), new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9476), "X5", "System" },
+                    { 3, "System", new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9477), new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9478), "Prius", "System" },
+                    { 4, "System", new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9479), new DateTime(2025, 11, 26, 10, 20, 49, 558, DateTimeKind.Local).AddTicks(9479), "C-HR", "System" }
+                });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
@@ -271,66 +361,28 @@ namespace CarRentalManagement.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
+                name: "Booking");
+
+            migrationBuilder.DropTable(
+                name: "Colour");
+
+            migrationBuilder.DropTable(
+                name: "Customer");
+
+            migrationBuilder.DropTable(
+                name: "Make");
+
+            migrationBuilder.DropTable(
+                name: "Model");
+
+            migrationBuilder.DropTable(
+                name: "Vehicle");
+
+            migrationBuilder.DropTable(
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
                 name: "AspNetUsers");
-
-            migrationBuilder.UpdateData(
-                table: "Colour",
-                keyColumn: "Id",
-                keyValue: 1,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2216), new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2230) });
-
-            migrationBuilder.UpdateData(
-                table: "Colour",
-                keyColumn: "Id",
-                keyValue: 2,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2232), new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2233) });
-
-            migrationBuilder.UpdateData(
-                table: "Make",
-                keyColumn: "Id",
-                keyValue: 1,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2359), new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2360) });
-
-            migrationBuilder.UpdateData(
-                table: "Make",
-                keyColumn: "Id",
-                keyValue: 2,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2361), new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2362) });
-
-            migrationBuilder.UpdateData(
-                table: "Model",
-                keyColumn: "Id",
-                keyValue: 1,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2408), new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2409) });
-
-            migrationBuilder.UpdateData(
-                table: "Model",
-                keyColumn: "Id",
-                keyValue: 2,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2410), new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2410) });
-
-            migrationBuilder.UpdateData(
-                table: "Model",
-                keyColumn: "Id",
-                keyValue: 3,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2412), new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2412) });
-
-            migrationBuilder.UpdateData(
-                table: "Model",
-                keyColumn: "Id",
-                keyValue: 4,
-                columns: new[] { "DateCreated", "DateUpdated" },
-                values: new object[] { new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2413), new DateTime(2025, 11, 24, 21, 44, 21, 336, DateTimeKind.Local).AddTicks(2413) });
         }
     }
 }
