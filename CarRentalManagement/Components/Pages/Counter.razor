@@ -1,7 +1,8 @@
 ﻿@page "/counter"
 @rendermode InteractiveServer
-
-<PageTitle>Counter</PageTitle>
+@using System.Timers
+@implements IDisposable
+@* <PageTitle>Counter</PageTitle>
 
 <h1>Counter</h1>
 
@@ -15,5 +16,212 @@
     private void IncrementCount()
     {
         currentCount++;
+    }
+} *@
+
+<PageTitle>Monster Hunter</PageTitle>
+
+<div class="container text-center mt-4">
+    <div class="row mb-4">
+        <div class="col-4">
+            <div class="card bg-warning text-dark">
+                <div class="card-body py-2">
+                    <h5>💰 Gold: @gold</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="card bg-info text-white">
+                <div class="card-body py-2">
+                    <h5>⚔️ Level: @level</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="card bg-danger text-white">
+                <div class="card-body py-2">
+                    <h5>💪 DPS: @autoDamage</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="my-5">
+        <h2>@currentMonster.Name</h2>
+        <div style="font-size: 80px; cursor: pointer;" @onclick="AttackMonster">
+            @currentMonster.Emoji
+        </div>
+
+        <div class="progress mt-3" style="height: 30px;">
+            <div class="progress-bar bg-danger" role="progressbar"
+                 style="width: @(GetHealthPercentage())%;"
+                 aria-valuenow="@currentHp" aria-valuemin="0" aria-valuemax="@maxHp">
+                @currentHp / @maxHp HP
+            </div>
+        </div>
+
+        <button class="btn btn-danger btn-lg mt-4 w-50" @onclick="AttackMonster">
+            ATTACK! (-@clickDamage HP)
+        </button>
+    </div>
+
+    <hr />
+
+    <h3>Blacksmith Shop</h3>
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">⚔️ Sharpen Sword</h5>
+                    <p>Current Damage: @clickDamage</p>
+                    <button class="btn btn-primary w-100" @onclick="UpgradeWeapon" disabled="@(gold < weaponCost)">
+                        Upgrade (Cost: @weaponCost G)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">🛡️ Hire Mercenary</h5>
+                    <p>Auto-Damage/sec: @autoDamage</p>
+                    <button class="btn btn-success w-100" @onclick="HireMercenary" disabled="@(gold < mercenaryCost)">
+                        Hire (Cost: @mercenaryCost G)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    // Player Stats
+    private int gold = 0;
+    private int level = 1;
+    private int clickDamage = 1;
+    private int autoDamage = 0;
+
+    // Upgrade Costs
+    private int weaponCost = 10;
+    private int mercenaryCost = 50;
+
+    // Monster Stats
+    private int currentHp;
+    private int maxHp;
+    private Monster currentMonster = new Monster("Slime", "🟢");
+
+    // Auto-attack Timer
+    private Timer? _timer;
+
+    protected override void OnInitialized()
+    {
+        SpawnMonster();
+
+        // Start Auto-Attack Timer (ticks every 1 second)
+        _timer = new Timer(1000);
+        _timer.Elapsed += OnAutoAttack;
+        _timer.AutoReset = true;
+        _timer.Enabled = true;
+    }
+
+    private void AttackMonster()
+    {
+        ApplyDamage(clickDamage);
+    }
+
+    private void OnAutoAttack(Object? source, ElapsedEventArgs e)
+    {
+        if (autoDamage > 0 && currentHp > 0)
+        {
+            ApplyDamage(autoDamage);
+            InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private void ApplyDamage(int damage)
+    {
+        currentHp -= damage;
+        if (currentHp <= 0)
+        {
+            KillMonster();
+        }
+    }
+
+    private void KillMonster()
+    {
+        // Reward
+        int goldDrop = level * 5;
+        gold += goldDrop;
+        level++;
+
+        // Increase Difficulty
+        SpawnMonster();
+    }
+
+    private void SpawnMonster()
+    {
+        // Scale HP based on level
+        maxHp = level * 15;
+        currentHp = maxHp;
+
+        // Randomly pick a monster type
+        var monsters = new List<Monster>
+        {
+            new Monster("Slime", "🟢"),
+            new Monster("Goblin", "👹"),
+            new Monster("Skeleton", "💀"),
+            new Monster("Orc", "👺"),
+            new Monster("Dragon", "🐲")
+        };
+
+        // Pick a monster (loop through list based on level)
+        int index = (level - 1) % monsters.Count;
+        currentMonster = monsters[index];
+    }
+
+    private void UpgradeWeapon()
+    {
+        if (gold >= weaponCost)
+        {
+            gold -= weaponCost;
+            clickDamage += 1;
+            weaponCost = (int)(weaponCost * 1.5); // Increase price for next time
+        }
+    }
+
+    private void HireMercenary()
+    {
+        if (gold >= mercenaryCost)
+        {
+            gold -= mercenaryCost;
+            autoDamage += 2;
+            mercenaryCost = (int)(mercenaryCost * 1.5);
+        }
+    }
+
+    private double GetHealthPercentage()
+    {
+        if (maxHp == 0) return 0;
+        double pct = ((double)currentHp / maxHp) * 100;
+        return pct < 0 ? 0 : pct;
+    }
+
+    public void Dispose()
+    {
+        _timer?.Dispose();
+    }
+
+    // Simple class to hold monster data
+    class Monster
+    {
+        public string Name { get; set; }
+        public string Emoji { get; set; }
+
+        public Monster(string name, string emoji)
+        {
+            Name = name;
+            Emoji = emoji;
+        }
     }
 }
